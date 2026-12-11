@@ -5,8 +5,8 @@ import threading
 import time
 from datetime import datetime, timedelta, timezone
 
-from .core import is_optout, normalize_phone
 from .awake import KeepAwake
+from .core import is_optout, normalize_phone
 from .db import now_iso
 from .gateway import GatewayError, explain_error, to_utc_iso
 
