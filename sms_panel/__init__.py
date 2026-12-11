@@ -1,1 +1,1 @@
-__version__ = "0.1.2"   # razem z pyproject.toml; CI sprawdza zgodność z tagiem
+__version__ = "0.1.3"   # razem z pyproject.toml; CI sprawdza zgodność z tagiem
