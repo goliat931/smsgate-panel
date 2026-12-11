@@ -43,5 +43,10 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes \
-            SmsPanel-Windows/SmsPanel.exe SmsPanel-Windows/Tryb-demo.bat SmsPanel-Windows/INSTRUKCJA.md SmsPanel-macOS/SmsPanel
+          files="SmsPanel-Windows/SmsPanel.exe SmsPanel-Windows/Tryb-demo.bat SmsPanel-Windows/INSTRUKCJA.md SmsPanel-macOS/SmsPanel"
+          # wydanie utworzone wczesniej recznie nie moze blokowac publikacji: wtedy tylko dolaczamy pliki
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber $files
+          else
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes $files
+          fi

@@ -54,8 +54,9 @@ SELECT c.*, COUNT(m.id) total,
        COALESCE(SUM(m.status='failed'),0) failed,
        COALESCE(SUM(m.status='cancelled'),0) cancelled,
        COALESCE(SUM(m.status IN ('queued','sending')),0) waiting,
-       (SELECT COUNT(DISTINCT i.phone) FROM messages i WHERE i.direction='in' AND i.created_at>=c.created_at
-          AND i.phone IN (SELECT phone FROM messages WHERE campaign_id=c.id)) replies
+       (SELECT COUNT(*) FROM (SELECT DISTINCT p.phone FROM messages p WHERE p.campaign_id=c.id) t
+         WHERE EXISTS(SELECT 1 FROM messages i WHERE i.direction='in' AND i.phone=t.phone
+                      AND i.created_at>=c.created_at)) replies
 FROM campaigns c LEFT JOIN messages m ON m.campaign_id=c.id
 WHERE (? IS NULL OR c.id=?) GROUP BY c.id ORDER BY c.id DESC
 """

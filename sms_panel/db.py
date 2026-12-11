@@ -37,6 +37,8 @@ CREATE TABLE IF NOT EXISTS messages(
     segments INTEGER NOT NULL DEFAULT 1);     -- ile SMS-ów zajmuje (do limitu Androida)
 CREATE INDEX IF NOT EXISTS messages_phone ON messages(phone);
 CREATE INDEX IF NOT EXISTS messages_status ON messages(status);
+CREATE INDEX IF NOT EXISTS messages_campaign ON messages(campaign_id);
+CREATE INDEX IF NOT EXISTS messages_sent ON messages(sent_at);
 """
 
 
